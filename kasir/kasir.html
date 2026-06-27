@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasir Sederhana</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+.container{
+    width:350px;
+    margin:50px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+}
+
+label{
+    font-weight:bold;
+}
+
+select,input{
+    width:100%;
+    padding:10px;
+    margin:8px 0 15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#218838;
+}
+
+.hasil{
+    margin-top:20px;
+    background:#f8f8f8;
+    padding:15px;
+    border-radius:5px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Kasir Sederhana</h2>
+
+<label>Pilih Menu</label>
+
+<select id="menu">
+    <option value="12000">Mie Ayam - Rp12.000</option>
+    <option value="15000">Bakso - Rp15.000</option>
+    <option value="5000">Es Teh - Rp5.000</option>
+    <option value="8000">Jus Jeruk - Rp8.000</option>
+</select>
+
+<label>Jumlah</label>
+
+<input type="number" id="jumlah" min="1" placeholder="Masukkan jumlah">
+
+<button onclick="hitung()">Hitung Total</button>
+
+<div class="hasil">
+    <h3>Struk</h3>
+    <p id="namaMenu">-</p>
+    <p id="harga">-</p>
+    <p id="qty">-</p>
+    <h3 id="total">Total : Rp0</h3>
+</div>
+
+</div>
+
+<script>
+
+function hitung(){
+
+    let menu = document.getElementById("menu");
+    let harga = parseInt(menu.value);
+    let nama = menu.options[menu.selectedIndex].text;
+    let jumlah = parseInt(document.getElementById("jumlah").value);
+
+    if(isNaN(jumlah) || jumlah <= 0){
+        alert("Masukkan jumlah yang benar!");
+        return;
+    }
+
+    let total = harga * jumlah;
+
+    document.getElementById("namaMenu").innerHTML = "Menu : " + nama;
+    document.getElementById("harga").innerHTML = "Harga : Rp" + harga.toLocaleString("id-ID");
+    document.getElementById("qty").innerHTML = "Jumlah : " + jumlah;
+    document.getElementById("total").innerHTML = "Total : Rp" + total.toLocaleString("id-ID");
+
+}
+
+</script>
+
+</body>
+</html>

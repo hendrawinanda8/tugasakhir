@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hendra Winanda | Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --hijau:      #1a6b3a;
+      --hijau-mid:  #2a9a58;
+      --hijau-muda: #4dbf7f;
+      --krem:       #f0f7f2;
+      --putih:      #ffffff;
+      --teks-gelap: #132b1e;
+      --teks-mid:   #456050;
+      --teks-light: #7a9e88;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--krem);
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      color: var(--teks-gelap);
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--hijau) !important;
+      box-shadow: 0 2px 20px rgba(26,107,58,.25);
+      padding: 1rem 0;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 1.5px;
+      color: var(--putih) !important;
+    }
+    .navbar-brand span { color: #a8e6c1; }
+    .nav-link {
+      color: #c5e8d4 !important;
+      font-weight: 600;
+      letter-spacing: .5px;
+      transition: color .25s;
+      padding: .5rem 1rem !important;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--putih) !important; }
+    .navbar-toggler { border: none; }
+    .navbar-toggler:focus { box-shadow: none; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(145deg, var(--hijau) 0%, var(--hijau-mid) 55%, var(--hijau-muda) 100%);
+      padding: 6rem 1rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    #hero .hero-inner { position: relative; z-index: 1; }
+
+    .profile-img {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid rgba(255,255,255,.3);
+      box-shadow: 0 0 0 10px rgba(255,255,255,.08), 0 20px 40px rgba(0,0,0,.3);
+      margin-bottom: 1.8rem;
+      transition: transform .4s;
+    }
+    .profile-img:hover { transform: scale(1.05); }
+
+    #hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--putih);
+      letter-spacing: -.5px;
+      margin-bottom: .6rem;
+    }
+    #hero .subtitle {
+      font-size: 1.05rem;
+      color: #c5e8d4;
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tags { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.4rem; }
+    .hero-tag {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22);
+      color: var(--putih);
+      padding: .35rem .9rem;
+      border-radius: 50px;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+
+    .btn-hero {
+      background: var(--putih);
+      color: var(--hijau);
+      font-weight: 700;
+      padding: .75rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .25s, box-shadow .25s;
+      font-size: .95rem;
+    }
+    .btn-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,.25);
+      color: var(--hijau);
+    }
+
+    .wave-bottom { position: absolute; bottom: 0; left: 0; right: 0; line-height: 0; }
+    .wave-bottom svg { display: block; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5rem 0; }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--hijau);
+      margin-bottom: .5rem;
+    }
+    .section-line {
+      width: 50px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--hijau-mid), var(--hijau-muda));
+      border-radius: 4px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--putih); }
+    .about-card {
+      background: var(--krem);
+      border-radius: 24px;
+      padding: 2.5rem;
+      border: 1px solid rgba(77,191,127,.2);
+    }
+    .about-card p {
+      color: var(--teks-mid);
+      font-size: 1.05rem;
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    .info-list { list-style: none; padding: 0; margin: 1.4rem 0 0; }
+    .info-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: .45rem 0;
+      font-size: .93rem;
+      color: var(--teks-mid);
+      border-bottom: 1px solid rgba(77,191,127,.12);
+    }
+    .info-list li:last-child { border: none; }
+    .info-list li i { color: var(--hijau-mid); width: 18px; text-align: center; }
+
+    .skill-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--hijau), var(--hijau-mid));
+      color: var(--putih);
+      padding: .3rem .85rem;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 600;
+      margin: .25rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--krem); }
+    .skill-item { margin-bottom: 1.1rem; }
+    .skill-item .label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--teks-gelap);
+      margin-bottom: .35rem;
+    }
+    .progress {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(77,191,127,.15);
+    }
+    .progress-bar {
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--hijau), var(--hijau-muda));
+      width: 0;
+      transition: width 1.4s ease;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: linear-gradient(180deg, var(--putih) 0%, #d6f0e2 100%); }
+    .project-card {
+      background: var(--putih);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(26,107,58,.1);
+      transition: transform .3s, box-shadow .3s;
+      height: 100%;
+      border: none;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(26,107,58,.18);
+    }
+    .project-img-wrap {
+      height: 180px;
+      background: linear-gradient(135deg, var(--hijau) 0%, var(--hijau-muda) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .project-body { padding: 1.5rem; }
+    .project-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--hijau);
+      margin-bottom: .5rem;
+    }
+    .project-desc {
+      color: var(--teks-mid);
+      font-size: .9rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    .btn-project {
+      display: inline-block;
+      padding: .42rem 1.1rem;
+      border-radius: 50px;
+      font-size: .83rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--hijau), var(--hijau-mid));
+      color: var(--putih);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-project:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 18px rgba(26,107,58,.3);
+      color: var(--putih);
+    }
+
+    /* ── CONTACT ── */
+    #contacts { background: var(--krem); }
+    .contact-wrap {
+      background: var(--putih);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 24px rgba(26,107,58,.08);
+      border: 1px solid rgba(77,191,127,.18);
+    }
+    .form-label { font-weight: 600; color: var(--hijau); font-size: .9rem; }
+    .form-control {
+      border: 1.5px solid #b2dcc4;
+      border-radius: 12px;
+      padding: .75rem 1rem;
+      font-size: .95rem;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .form-control:focus {
+      border-color: var(--hijau-mid);
+      box-shadow: 0 0 0 3px rgba(42,154,88,.18);
+      outline: none;
+    }
+    .btn-send {
+      background: linear-gradient(135deg, var(--hijau), var(--hijau-mid));
+      color: var(--putih);
+      border: none;
+      border-radius: 50px;
+      padding: .75rem 2.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-send:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(26,107,58,.3);
+      color: var(--putih);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--hijau);
+      color: #c5e8d4;
+      padding: 1.8rem 0;
+      font-size: .9rem;
+    }
+    footer a { color: #c5e8d4; margin: 0 .5rem; font-size: 1.1rem; transition: color .25s; }
+    footer a:hover { color: var(--putih); }
+
+    @media (max-width: 576px) {
+      .project-img-wrap { height: 140px; font-size: 2.2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Hendra<span>.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacts">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section id="hero">
+    <div class="hero-inner">
+      <img src="img/hendra.jpeg" alt="Hendra Winanda" class="profile-img d-block mx-auto"
+           onerror="this.outerHTML='<div class=\'profile-img d-flex align-items-center justify-content-center mx-auto\' style=\'background:rgba(255,255,255,.15);font-size:4rem;color:rgba(255,255,255,.7);\'>👨‍💻</div>'">
+      <h1>Hendra Winanda</h1>
+      <p class="subtitle">Mahasiswa Sistem Informasi &nbsp;·&nbsp; Universitas Pamulang Serang</p>
+      <div class="hero-tags">
+        <span class="hero-tag">💻 Web Development</span>
+        <span class="hero-tag">🗄️ Database</span>
+        <span class="hero-tag">📱 Desain UI</span>
+      </div>
+      <a href="#about" class="btn-hero">Kenali Saya →</a>
+    </div>
+    <div class="wave-bottom">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 90">
+        <path fill="#ffffff" d="M0,40 C360,90 1080,0 1440,50 L1440,90 L0,90 Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section id="about">
+    <div class="container">
+      <div class="text-center mb-1">
+        <h2 class="section-title">About Me</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="about-card">
+            <p>
+              Halo! Perkenalkan, saya <strong>Hendra Winanda</strong>, mahasiswa semester 5 Program Studi
+              Sistem Informasi di Universitas Pamulang Kampus Kota Serang. Saya sedang dalam proses belajar
+              pengembangan web dan senang mengeksplorasi teknologi baru, mulai dari membuat tampilan website
+              sampai mengelola database sederhana.
+            </p>
+            <ul class="info-list">
+              <li><i class="fas fa-user"></i> <strong>Nama</strong> &nbsp;:&nbsp; Hendra Winanda</li>
+              <li><i class="fas fa-university"></i> <strong>Kampus</strong> &nbsp;:&nbsp; Universitas Pamulang – Kampus Kota Serang</li>
+              <li><i class="fas fa-book"></i> <strong>Prodi</strong> &nbsp;:&nbsp; Sistem Informasi</li>
+              <li><i class="fas fa-layer-group"></i> <strong>Semester</strong> &nbsp;:&nbsp; 5</li>
+              <li><i class="fas fa-envelope"></i> <strong>Email</strong> &nbsp;:&nbsp; hendrawinanda8@gmail.com</li>
+              <li><i class="fas fa-map-marker-alt"></i> <strong>Lokasi</strong> &nbsp;:&nbsp; Serang, Banten</li>
+            </ul>
+            <div class="mt-3">
+              <span class="skill-badge">HTML &amp; CSS</span>
+              <span class="skill-badge">JavaScript</span>
+              <span class="skill-badge">Bootstrap</span>
+              <span class="skill-badge">PHP</span>
+              <span class="skill-badge">MySQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Skills ── -->
+  <section id="skills">
+    <div class="container">
+      <div class="text-center mb-1">
+        <h2 class="section-title">Skills</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+
+          <div class="skill-item">
+            <div class="label"><span>HTML &amp; CSS</span><span>80%</span></div>
+            <div class="progress"><div class="progress-bar" data-w="80"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="label"><span>Bootstrap</span><span>70%</span></div>
+            <div class="progress"><div class="progress-bar" data-w="70"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="label"><span>JavaScript (Dasar)</span><span>55%</span></div>
+            <div class="progress"><div class="progress-bar" data-w="55"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="label"><span>PHP (Dasar)</span><span>50%</span></div>
+            <div class="progress"><div class="progress-bar" data-w="50"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="label"><span>MySQL &amp; SQL</span><span>60%</span></div>
+            <div class="progress"><div class="progress-bar" data-w="60"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="label"><span>Microsoft Office</span><span>75%</span></div>
+            <div class="progress"><div class="progress-bar" data-w="75"></div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Projects ── -->
+  <section id="projects">
+    <div class="container">
+      <div class="text-center mb-1">
+        <h2 class="section-title">Projects</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="row g-4 justify-content-center">
+
+        <div class="col-sm-6 col-lg-4">
+  <div class="project-card">
+    <img src="img/project1hendra.png" alt="Form Minimarket" class="project-img-wrap">
+    <div class="project-body">
+      <div class="project-title">Form Transaksi Minimarket</div>
+      <p class="project-desc">Aplikasi perhitungan transaksi belanja elektronik secara otomatis. Fitur kalkulasi total belanja, potongan harga, dan total bayar menggunakan HTML, CSS, dan JavaScript.</p>
+      <a href="#">Lihat Proyek</a>
+    </div>
+  </div>
+</div>
+
+        <div class="col-sm-6 col-lg-4">
+          <div class="project-card">
+            <img src="img/project2hendra.png" alt="Jadwal Mata Kuliah" class="project-img-wrap">
+            <div class="project-body">
+              <div class="project-title">Jadwal Mata Kuliah</div>
+              <p class="project-desc">Tampilan jadwal mata kuliah semesteran dengan informasi hari, jam, dan ruangan.</p>
+              <a href="#" class="btn-project">Lihat Proyek</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <div class="project-card">
+            <img src="img/project3hendra.png" alt="Kalkulator Sederhana" class="project-img-wrap">
+            <div class="project-body">
+              <div class="project-title">Kalkulator Sederhana</div>
+              <p class="project-desc">Aplikasi kalkulator sederhana yang dapat melakukan operasi matematika dasar, menggunakan HTML, CSS, dan JavaScript.</p>
+            <a href="#" class="btn-project">Lihat Proyek</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <div class="project-card">
+            <img src="img/project4hendra.png" alt="Kasir Sederhana" class="project-img-wrap">
+            <div class="project-body">
+              <div class="project-title">Kasir Sederhana</div>
+              <p class="project-desc">Aplikasi kasir sederhana yang dapat menghitung total pembayaran berdasarkan pilihan menu dan jumlah yang dibeli, menggunakan HTML, CSS, dan JavaScript.</p>
+              <a href="#" class="btn-project">Lihat Proyek</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <div class="project-card">
+            <img src="img/project5hendra.png" alt="Booking Hotel Sederhana" class="project-img-wrap">
+            <div class="project-body">
+              <div class="project-title">Booking Hotel Sederhana</div>
+              <p class="project-desc">Aplikasi booking hotel sederhana yang memungkinkan pengguna untuk memesan kamar hotel dengan memilih tipe kamar dan durasi menginap, menggunakan HTML, CSS, dan JavaScript.</p>
+              <a href="#" class="btn-project">Lihat Proyek</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section id="contacts">
+    <div class="container">
+      <div class="text-center mb-1">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="contact-wrap">
+            <form onsubmit="kirimPesan(event)">
+              <div class="mb-3">
+                <label for="nama" class="form-label">Nama Lengkap</label>
+                <input type="text" class="form-control" id="nama" placeholder="Masukkan nama lengkap kamu" required>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" placeholder="contoh@email.com" required>
+              </div>
+              <div class="mb-4">
+                <label for="pesan" class="form-label">Pesan</label>
+                <textarea class="form-control" id="pesan" rows="4" placeholder="Tulis pesanmu di sini..." required></textarea>
+              </div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-send">Kirim Pesan 😊</button>
+              </div>
+              <div id="alertSuccess" class="alert alert-success mt-3 d-none" role="alert">
+                ✅ Pesan berhasil terkirim! Terima kasih sudah menghubungi saya.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="text-center">
+    <div class="container">
+      <div class="mb-2">
+        <a href="https://github.com/" target="_blank"><i class="fa-brands fa-github"></i></a>
+      </div>
+      <p class="mb-0">Made by <strong>Hendra Winanda</strong></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <script>
+    /* ── Animasi Progress Bar ── */
+    function animasiSkill() {
+      document.querySelectorAll('.progress-bar').forEach(bar => {
+        bar.style.width = bar.dataset.w + '%';
+      });
+    }
+    const skillSection = document.getElementById('skills');
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        animasiSkill();
+        observer.disconnect();
+      }
+    }, { threshold: 0.3 });
+    observer.observe(skillSection);
+
+    /* ── Active Navbar ── */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 80) cur = s.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+      });
+    });
+
+    /* ── Form Submit ── */
+    function kirimPesan(e) {
+      e.preventDefault();
+      const alert = document.getElementById('alertSuccess');
+      alert.classList.remove('d-none');
+      e.target.reset();
+      setTimeout(() => alert.classList.add('d-none'), 5000);
+    }
+  </script>
+
+</body>
+</html>

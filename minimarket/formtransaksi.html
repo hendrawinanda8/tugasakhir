@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Transaksi Mini Market</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --hijau:     #1a6b3a;
+      --hijau-mid: #2a9a58;
+      --krem:      #f0f7f2;
+    }
+    body {
+      background: var(--krem);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .card {
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(26,107,58,.12);
+      max-width: 520px;
+      width: 100%;
+    }
+    .card-header {
+      background: linear-gradient(135deg, var(--hijau), var(--hijau-mid));
+      color: #fff;
+      border-radius: 20px 20px 0 0 !important;
+      padding: 1.4rem 1.8rem;
+    }
+    .card-header h5 { margin: 0; font-weight: 800; font-size: 1.15rem; }
+    .card-header small { opacity: .8; font-size: .82rem; }
+    .card-body { padding: 1.8rem; }
+
+    .form-label { font-weight: 600; font-size: .88rem; color: var(--hijau); }
+    .form-control, .form-select {
+      border: 1.5px solid #b2dcc4;
+      border-radius: 10px;
+      font-size: .93rem;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--hijau-mid);
+      box-shadow: 0 0 0 3px rgba(42,154,88,.15);
+    }
+
+    .btn-hitung {
+      background: linear-gradient(135deg, var(--hijau), var(--hijau-mid));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      padding: .65rem 2rem;
+      width: 100%;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-hitung:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(26,107,58,.3); color: #fff; }
+    .btn-reset {
+      border: 1.5px solid #b2dcc4;
+      border-radius: 50px;
+      font-weight: 700;
+      padding: .65rem 2rem;
+      width: 100%;
+      color: var(--hijau);
+      background: #fff;
+      transition: .2s;
+    }
+    .btn-reset:hover { background: var(--krem); color: var(--hijau); }
+
+    .hasil-box {
+      background: var(--krem);
+      border: 1.5px solid #b2dcc4;
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+      display: none;
+    }
+    .hasil-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: .92rem;
+      padding: .3rem 0;
+      color: #456050;
+    }
+    .hasil-row.total {
+      border-top: 1.5px dashed #b2dcc4;
+      margin-top: .5rem;
+      padding-top: .7rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--hijau);
+    }
+    .hasil-row.kembalian { font-weight: 700; color: #1a6b3a; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-header">
+    <h5>🛒 Form Transaksi Mini Market</h5>
+    <small>Hitung total belanja, diskon, dan kembalian</small>
+  </div>
+  <div class="card-body">
+
+    <!-- Nama Pembeli -->
+    <div class="mb-3">
+      <label class="form-label">Nama Pembeli</label>
+      <input type="text" class="form-control" id="namaPembeli" placeholder="Masukkan nama pembeli">
+    </div>
+
+    <!-- Barang -->
+    <div class="mb-3">
+      <label class="form-label">Nama Barang</label>
+      <input type="text" class="form-control" id="namaBarang" placeholder="Contoh: Indomie, Aqua, dll">
+    </div>
+
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Harga Satuan (Rp)</label>
+        <input type="number" class="form-control" id="harga" placeholder="0" min="0">
+      </div>
+      <div class="col-6">
+        <label class="form-label">Jumlah</label>
+        <input type="number" class="form-control" id="jumlah" placeholder="1" min="1" value="1">
+      </div>
+    </div>
+
+    <!-- Diskon -->
+    <div class="mb-3">
+      <label class="form-label">Diskon</label>
+      <select class="form-select" id="diskon">
+        <option value="0">Tidak ada diskon</option>
+        <option value="5">5%</option>
+        <option value="10">10%</option>
+        <option value="15">15%</option>
+        <option value="20">20%</option>
+      </select>
+    </div>
+
+    <!-- Uang Bayar -->
+    <div class="mb-4">
+      <label class="form-label">Uang Bayar (Rp)</label>
+      <input type="number" class="form-control" id="bayar" placeholder="0" min="0">
+    </div>
+
+    <!-- Tombol -->
+    <div class="row g-2 mb-3">
+      <div class="col-8">
+        <button class="btn btn-hitung" onclick="hitung()">Hitung Transaksi</button>
+      </div>
+      <div class="col-4">
+        <button class="btn btn-reset" onclick="reset()">Reset</button>
+      </div>
+    </div>
+
+    <!-- Hasil -->
+    <div class="hasil-box" id="hasilBox">
+      <div class="hasil-row"><span>Pembeli</span><span id="rPembeli">-</span></div>
+      <div class="hasil-row"><span>Barang</span><span id="rBarang">-</span></div>
+      <div class="hasil-row"><span>Harga Satuan</span><span id="rHarga">-</span></div>
+      <div class="hasil-row"><span>Jumlah</span><span id="rJumlah">-</span></div>
+      <div class="hasil-row"><span>Subtotal</span><span id="rSubtotal">-</span></div>
+      <div class="hasil-row"><span>Diskon</span><span id="rDiskon">-</span></div>
+      <div class="hasil-row total"><span>Total Bayar</span><span id="rTotal">-</span></div>
+      <div class="hasil-row kembalian"><span>Kembalian</span><span id="rKembalian">-</span></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function rupiah(n) {
+    return 'Rp ' + n.toLocaleString('id-ID');
+  }
+
+  function hitung() {
+    const nama    = document.getElementById('namaPembeli').value.trim() || 'Umum';
+    const barang  = document.getElementById('namaBarang').value.trim() || '-';
+    const harga   = parseFloat(document.getElementById('harga').value) || 0;
+    const jumlah  = parseInt(document.getElementById('jumlah').value) || 1;
+    const diskon  = parseInt(document.getElementById('diskon').value);
+    const bayar   = parseFloat(document.getElementById('bayar').value) || 0;
+
+    const subtotal     = harga * jumlah;
+    const nilaiDiskon  = subtotal * (diskon / 100);
+    const total        = subtotal - nilaiDiskon;
+    const kembalian    = bayar - total;
+
+    if (harga <= 0) { alert('Masukkan harga barang terlebih dahulu!'); return; }
+    if (bayar < total) { alert('Uang bayar kurang dari total belanja!'); return; }
+
+    document.getElementById('rPembeli').textContent   = nama;
+    document.getElementById('rBarang').textContent    = barang;
+    document.getElementById('rHarga').textContent     = rupiah(harga);
+    document.getElementById('rJumlah').textContent    = jumlah + ' pcs';
+    document.getElementById('rSubtotal').textContent  = rupiah(subtotal);
+    document.getElementById('rDiskon').textContent    = diskon > 0 ? `${diskon}% (- ${rupiah(nilaiDiskon)})` : 'Tidak ada';
+    document.getElementById('rTotal').textContent     = rupiah(total);
+    document.getElementById('rKembalian').textContent = rupiah(kembalian);
+
+    document.getElementById('hasilBox').style.display = 'block';
+  }
+
+  function reset() {
+    document.getElementById('namaPembeli').value = '';
+    document.getElementById('namaBarang').value  = '';
+    document.getElementById('harga').value       = '';
+    document.getElementById('jumlah').value      = '1';
+    document.getElementById('diskon').value      = '0';
+    document.getElementById('bayar').value       = '';
+    document.getElementById('hasilBox').style.display = 'none';
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

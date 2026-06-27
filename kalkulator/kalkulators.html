@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Sederhana</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    width:320px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+    box-sizing:border-box;
+}
+
+button{
+    width:48%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    color:white;
+    font-size:16px;
+}
+
+.hitung{
+    background:#007BFF;
+}
+
+.clear{
+    background:#dc3545;
+}
+
+#hasil{
+    font-size:24px;
+    font-weight:bold;
+    color:#007BFF;
+    margin-top:15px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Kalkulator Sederhana</h2>
+
+<input type="number" id="angka1" placeholder="Masukkan angka pertama">
+
+<select id="operator">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">×</option>
+    <option value="/">÷</option>
+</select>
+
+<input type="number" id="angka2" placeholder="Masukkan angka kedua">
+
+<button class="hitung" onclick="hitung()">Hitung</button>
+<button class="clear" onclick="resetForm()">Clear</button>
+
+<h3>Hasil</h3>
+
+<p id="hasil">0</p>
+
+</div>
+
+<script>
+
+function hitung(){
+
+    let a = parseFloat(document.getElementById("angka1").value);
+    let b = parseFloat(document.getElementById("angka2").value);
+    let operator = document.getElementById("operator").value;
+    let hasil;
+
+    if(isNaN(a) || isNaN(b)){
+        document.getElementById("hasil").innerHTML = "Masukkan angka!";
+        return;
+    }
+
+    switch(operator){
+
+        case "+":
+            hasil = a + b;
+            break;
+
+        case "-":
+            hasil = a - b;
+            break;
+
+        case "*":
+            hasil = a * b;
+            break;
+
+        case "/":
+            if(b == 0){
+                hasil = "Tidak bisa dibagi 0";
+            }else{
+                hasil = a / b;
+            }
+            break;
+    }
+
+    document.getElementById("hasil").innerHTML = hasil;
+}
+
+function resetForm(){
+
+    document.getElementById("angka1").value = "";
+    document.getElementById("angka2").value = "";
+    document.getElementById("operator").value = "+";
+    document.getElementById("hasil").innerHTML = "0";
+
+}
+
+</script>
+
+</body>
+</html>

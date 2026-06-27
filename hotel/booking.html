@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Hotel</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:450px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#2c3e50;
+}
+
+label{
+    font-weight:bold;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    box-sizing:border-box;
+}
+
+button{
+    width:48%;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.btn-hitung{
+    background:#28a745;
+    color:white;
+}
+
+.btn-reset{
+    background:#dc3545;
+    color:white;
+    float:right;
+}
+
+.hasil{
+    margin-top:20px;
+    background:#f8f8f8;
+    padding:15px;
+    border-radius:5px;
+}
+
+h3{
+    margin-top:0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Booking Hotel</h2>
+
+<label>Nama Pemesan</label>
+<input type="text" id="nama" placeholder="Masukkan nama">
+
+<label>Tanggal Check-in</label>
+<input type="date" id="tanggal">
+
+<label>Tipe Kamar</label>
+<select id="kamar">
+    <option value="300000">Standard - Rp300.000</option>
+    <option value="500000">Deluxe - Rp500.000</option>
+    <option value="800000">Suite - Rp800.000</option>
+</select>
+
+<label>Lama Menginap (Malam)</label>
+<input type="number" id="lama" min="1">
+
+<label>Jumlah Tamu</label>
+<input type="number" id="tamu" min="1">
+
+<button class="btn-hitung" onclick="hitung()">Hitung</button>
+<button class="btn-reset" onclick="resetForm()">Reset</button>
+
+<div class="hasil">
+<h3>Detail Booking</h3>
+
+<p id="outputNama">Nama : -</p>
+<p id="outputTanggal">Check-in : -</p>
+<p id="outputKamar">Kamar : -</p>
+<p id="outputLama">Lama Menginap : -</p>
+<p id="outputTamu">Jumlah Tamu : -</p>
+<p id="outputDiskon">Diskon : -</p>
+<h3 id="outputTotal">Total : Rp0</h3>
+
+</div>
+
+</div>
+
+<script>
+
+function hitung(){
+
+let nama=document.getElementById("nama").value;
+let tanggal=document.getElementById("tanggal").value;
+let kamar=document.getElementById("kamar");
+let harga=parseInt(kamar.value);
+let namaKamar=kamar.options[kamar.selectedIndex].text;
+let lama=parseInt(document.getElementById("lama").value);
+let tamu=parseInt(document.getElementById("tamu").value);
+
+if(nama=="" || tanggal=="" || isNaN(lama) || isNaN(tamu)){
+    alert("Silakan lengkapi semua data.");
+    return;
+}
+
+let total=harga*lama;
+let diskon=0;
+
+if(lama>3){
+    diskon=total*0.10;
+}
+
+let bayar=total-diskon;
+
+document.getElementById("outputNama").innerHTML="Nama : "+nama;
+document.getElementById("outputTanggal").innerHTML="Check-in : "+tanggal;
+document.getElementById("outputKamar").innerHTML="Kamar : "+namaKamar;
+document.getElementById("outputLama").innerHTML="Lama Menginap : "+lama+" malam";
+document.getElementById("outputTamu").innerHTML="Jumlah Tamu : "+tamu;
+document.getElementById("outputDiskon").innerHTML="Diskon : Rp"+diskon.toLocaleString("id-ID");
+document.getElementById("outputTotal").innerHTML="Total Bayar : Rp"+bayar.toLocaleString("id-ID");
+
+}
+
+function resetForm(){
+
+document.getElementById("nama").value="";
+document.getElementById("tanggal").value="";
+document.getElementById("kamar").selectedIndex=0;
+document.getElementById("lama").value="";
+document.getElementById("tamu").value="";
+
+document.getElementById("outputNama").innerHTML="Nama : -";
+document.getElementById("outputTanggal").innerHTML="Check-in : -";
+document.getElementById("outputKamar").innerHTML="Kamar : -";
+document.getElementById("outputLama").innerHTML="Lama Menginap : -";
+document.getElementById("outputTamu").innerHTML="Jumlah Tamu : -";
+document.getElementById("outputDiskon").innerHTML="Diskon : -";
+document.getElementById("outputTotal").innerHTML="Total : Rp0";
+
+}
+
+</script>
+
+</body>
+</html>
